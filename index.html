@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Trace · AML investigation demo</title>
+<style>
+*{box-sizing:border-box}body{--ink:#131e35;--muted:#58677f;--line:#e2e6ef;--blue:#374de1;--light:#eef1ff;margin:0;background:#f6f7fb;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;font-weight:550;cursor:pointer;transition:.16s}button:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid #8091ff;outline-offset:3px}button:disabled{opacity:.55;cursor:default}svg{display:block;flex:none}.row,header nav,.tabs,footer{display:flex;align-items:center;gap:12px}.between,footer{justify-content:space-between}.wrap{width:min(1200px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header nav{height:70px;gap:32px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:720;gap:9px;margin-right:16px}nav .link,.tabs button{color:var(--muted);height:100%;border-bottom:2px solid transparent;padding-top:2px}nav .link.active,.tabs .active{color:var(--blue);border-color:var(--blue)}.outline,.primary,.segment{border:1px solid #dce1eb;border-radius:9px;background:white;padding:9px 14px;font-size:13px;box-shadow:0 1px 2px #14295708}.outline:hover{border-color:#97a4f9}.primary{background:var(--blue);border-color:transparent;color:white;padding:13px;font-size:14px;width:100%}.primary:hover{background:#2536bf;color:white}.segment{padding:4px;background:#edeff5;display:flex;gap:3px;border:none}.segment button{color:#536079;padding:8px 14px;border-radius:7px;flex:1;white-space:nowrap}.segment .active{background:white;box-shadow:0 1px 5px #1226501a;color:var(--ink)}.intro{margin:34px 0 24px;align-items:flex-end}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.3px;line-height:1.23;font-weight:650}h2{font-size:17px;letter-spacing:-.42px;font-weight:620}h3{font-size:15px;letter-spacing:-.23px}p,small,.muted,footer{color:var(--muted)}small,footer{font-size:12px}.intro p{margin-top:7px}.grid{display:grid;grid-template-columns:1.94fr 1fr;gap:20px;align-items:stretch}.card,dialog{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #16264104,0 5px 18px #16264103;min-width:0}.pad{padding:23px 25px}.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;border-radius:20px;padding:4px 10px;background:#fff3df;color:#90510a}.pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.green{background:#e4f7f1;color:#097057}.blue{color:var(--blue)}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;margin:22px 0 4px}.metrics>div+div{padding-left:12%;border-left:1px solid var(--line)}.number{font-size:clamp(22px,2.2vw,30px);font-weight:610;letter-spacing:-1px;line-height:1.3;margin-top:4px}.metrics p{font-size:13px}.flow{display:flex;flex-direction:column}.chart{background:radial-gradient(#dfe4f0 .7px,transparent .9px) 0 0/13px 13px;flex:1;display:flex;align-items:center}.chart svg{width:100%;max-height:354px}.chart g[role]{cursor:pointer}.chart g[role]:hover text,.chart g[role]:focus text{fill:#3349da}.chart g[role]:hover path{opacity:.8}.hint{font-size:12px;color:var(--muted);justify-content:center;gap:6px}.aside{display:flex;flex-direction:column;gap:18px}.spark{color:var(--blue);display:inline-flex}.person{display:flex;align-items:center;gap:12px;padding:15px;background:#f6f7fb;border-radius:11px}.avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e2e7ff;color:#3446bc;font-weight:600}.aside p{font-size:14px;line-height:1.6}.aside small{display:block}.step{display:flex;align-items:center;gap:11px;margin:12px 0;font-size:13px}.step svg{color:var(--blue)}.step:last-child{margin-bottom:0}.push{margin-top:auto}.center{text-align:center}.tabs{height:58px;gap:25px;border-bottom:1px solid var(--line);padding:0 25px}.ledger{margin-top:20px;overflow:hidden}.count,.cite{font-size:11px;color:var(--blue);padding:2px 6px;border-radius:5px;background:var(--light)}.cite{vertical-align:middle;margin:0 2px}.cite:hover{background:#dce2ff}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{padding:13px 25px;border-bottom:1px solid #edf0f6;white-space:nowrap}th{font-weight:500;color:var(--muted);font-size:12px;background:#fafbfd}td:last-child,th:last-child{text-align:right}tr:last-child td{border:none}.scroll{overflow:auto}.in{color:#087460}.in svg,.out svg{background:#e4f7f1;border-radius:50%;padding:4px}.out svg{background:#fff1dc;color:#ad5700}footer{padding:24px 0 34px}dialog{padding:0;color:inherit;width:min(490px,94%);max-height:88dvh;box-shadow:0 30px 120px #0c163738}dialog::backdrop{background:#11204065;backdrop-filter:blur(4px)}.stack{display:grid;gap:16px}.field,textarea{display:block;border:1px solid #c7cfde;width:100%;padding:10px;border-radius:8px;margin:6px 0}label{font-weight:550;font-size:13px}input[type=range]{display:block;width:100%;accent-color:var(--blue);margin:14px 0} .tint{background:var(--light);padding:18px;border-radius:12px}.result{border-left:3px solid #edaa44;padding-left:12px}.progress{height:5px;background:#e4e9ff;border-radius:8px;overflow:hidden}.progress div{height:100%;background:var(--blue)}.pulse{animation:move 2s linear infinite}@keyframes move{to{stroke-dashoffset:-60}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(max-width:1020px){.grid{grid-template-columns:1.55fr 1fr;gap:14px}.pad{padding:19px}.intro{align-items:flex-start;flex-direction:column}.metrics>div+div{padding-left:9%}header nav{gap:20px}}
+@media(max-width:800px){.wrap{width:min(620px,94%)}.grid{grid-template-columns:1fr}.intro{margin:22px 0 16px}.segment{width:100%}.segment button{padding:8px 4px}.logo{font-size:21px;margin:0}header nav{height:60px;gap:15px;font-size:13px}.desktop{display:none}nav .outline{padding:8px}.tabs{padding:0 14px;gap:18px;font-size:13px}footer{flex-wrap:wrap}.pad{padding:17px}.metrics p{font-size:11px}.metrics .number{font-size:21px}.chart{margin:8px -8px}.intro p{font-size:13px}.aside{gap:14px}td,th{padding:12px}.ledger{margin-top:14px}.intro h1{font-size:26px}}
+@media(max-width:420px){.metrics .number{font-size:18px}.segment{font-size:12px}.tabs{gap:11px}.metrics>div+div{padding-left:7%}.logo svg{width:23px}.intro h1{font-size:24px}header nav{gap:11px}.hint{font-size:11px}}
+@media(max-width:360px){header nav{gap:7px;font-size:12px}.logo{gap:4px}.segment button{gap:4px}nav .outline{padding:6px}}
+</style>
+<header><nav class="wrap" id="nav"></nav></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><span>Trace by Ronit Bhatia · Synthetic data · Simulated AI</span><button onclick="about()">About this prototype ↗</button></footer>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), app=$('#app'),modal=$('#modal')
+const paths={play:'M7 4l13 8-13 8z',user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',company:'M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3',spark:'M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3M19 2v6M16 5h6',arrow:'M4 12h16m-6-6 6 6-6 6',check:'M4 12l5 5L20 6',cross:'M5 5l14 14M19 5 5 19',in:'M18 6 6 18M6 7v11h11',out:'M6 18 18 6M7 6h11v11',doc:'M5 2h9l5 5v15H5zM9 12h6M9 16h6',flow:'M4 18V9m8 9V4m8 14v-6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',click:'M5 4l6 16 2-7 7-2zM14 14l6 6'}
+const icon=(k,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
+const gb=n=>(n<0?'−':'')+'£'+Math.round(Math.abs(n)).toLocaleString('en-GB'),fmt=n=>Math.round(n).toLocaleString('en-GB')
+const cases=[['James Mitchell','JM','Software consultant',4200,['A. Reed','T. Patel','M. Stone','S. Chen','L. King'],'D. Novak'],['Alder Imports','AI','Wholesale importer',52500,['Elm Ltd','Pine Ltd','Ash Ltd','Oak Ltd','Ivy Ltd'],'Luma BV']]
+const amounts=[8500,9750,7500,12000,11000,-46200],times=['10 Dec · 09:12','10 Dec · 14:35','11 Dec · 10:20','11 Dec · 16:48','12 Dec · 08:24','12 Dec · 09:06']
+const total=amounts.slice(0,5).reduce((a,b)=>a+b),sent=-amounts[5],pct=(sent/total*100).toFixed(1),left=total-sent
+// Synthetic records. Decision support stays separate from the simulated drafting steps.
+const records=[
+ {invoices:[null,null,null,null,null,null],verified:false},
+ {invoices:['INV-200','INV-201','INV-202','INV-203','INV-204','INV-205'],verified:true}
+]
+function evaluateCase(record){
+ const documented=amounts.every((_,i)=>Boolean(record.invoices[i]))
+ const rapid=sent/total>=0.9
+ const enhanced=rapid&&(!documented||!record.verified)
+ return {
+   route:enhanced?'Escalate for enhanced review':'Routine analyst review',
+   description:enhanced?'enhanced review':'routine review',
+   color:enhanced?'#edaa44':'#159677',
+   facts:(documented?'All five receipts match invoices. ':'All five senders are new. Source of funds is undocumented. ')+(record.verified?'The beneficiary is a verified supplier.':'The beneficiary is unverified.')
+ }
+}
+let c=0,tab=0,mode='case',timer,auto=false
+const fresh=()=>({stage:0,log:['Alert received · Rapid movement of funds'],review:''})
+let states=[fresh(),fresh()]
+const state=()=>states[c],profile=()=>cases[c],nameAt=i=>i===5?profile()[5]:profile()[4][i]
+function nav(){
+$('#nav').innerHTML=`<button class="logo" onclick="go('case')"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#374de1" stroke-width="4.5" stroke-linecap="round"><path d="M3 8h13Q27 8 27 19v5M3 15h11q6 0 6 6v3M3 22h9"/></svg>Trace</button>
+${['case','impact'].map((m,i)=>`<button class="link ${m===mode?'active':''}" onclick="go('${m}')">${i?'Impact':'Investigation'}</button>`).join('')}
+<button class="outline" style="margin-left:auto" onclick="tour()">${icon(auto?'cross':'play',15)}${auto?'Stop':'Play'}<span class="desktop">walkthrough</span></button>`}
+function graph(){
+const [name,initials]=profile(),w=innerWidth<540?420:700,mid=w*.51,x=w===420?95:135,end=w-x+5,fs=w===420?15:13
+let y=92
+const link=(i,body)=>`<g role="button" tabindex="0" aria-label="View ${i===6?'customer profile':nameAt(i)}" onclick="evidence(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();evidence(${i})}">${body}</g>`
+const ribbon=(a,b,t,u,h,color)=>`<path fill="${color}" d="M${a} ${t} C${(a+b)/2} ${t} ${(a+b)/2} ${u} ${b} ${u} v${h} C${(a+b)/2} ${u+h} ${(a+b)/2} ${t+h} ${a} ${t+h}Z"/><path class="pulse" d="M${a} ${t+h/2} C${(a+b)/2} ${t+h/2} ${(a+b)/2} ${u+h/2} ${b} ${u+h/2}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="4 11"/><rect x="${a-3}" y="${t-2}" width="6" height="${h+4}" rx="3" fill="#4555cc"/>`
+return `<svg viewBox="0 0 ${w} 290" font-size="${fs}" fill="#182641" aria-label="Flow of funds"><defs><linearGradient id="stream"><stop stop-color="#c7d6ff"/><stop offset="1" stop-color="#5865ec"/></linearGradient><linearGradient id="exit"><stop stop-color="#5865ec"/><stop offset="1" stop-color="#a4bfff"/></linearGradient></defs>
+${profile()[4].map((n,i)=>{const h=amounts[i]/total*90,t=34+i*52,r=link(i,ribbon(x,mid,t-h/2,y,h,'url(#stream)')+`<text x="${x-14}" y="${t-3}" text-anchor="end" font-weight="550">${n}</text><text x="${x-14}" y="${t+15}" text-anchor="end" fill="#58677f">${gb(amounts[i])}</text>`);y+=h+4;return r}).join('')}
+${link(5,ribbon(mid,end,92,57,90*sent/total,'url(#exit)')+`<rect x="${end-3}" y="55" width="6" height="89" rx="3" fill="#4555cc"/><text x="${end+10}" y="86" font-weight="600">${profile()[5]}</text><text x="${end+10}" y="106">${gb(sent)}</text><text x="${end+10}" y="126" fill="#596880">Overseas</text>`)}
+${ribbon(mid,end,193,222,90*left/total,'#bbc6df')}<rect x="${end-3}" y="218" width="6" height="13" rx="3" fill="#8493ac"/><text x="${end+10}" y="220">Retained</text><text x="${end+10}" y="240" fill="#596880">${gb(left)}</text>
+${link(6,`<circle cx="${mid}" cy="145" r="36" fill="#18264d" stroke="white" stroke-width="5"/><text x="${mid}" y="152" fill="white" font-size="20" font-weight="600" text-anchor="middle">${initials}</text><text x="${mid}" y="225" font-weight="650" text-anchor="middle">${name}</text><text x="${mid}" y="245" text-anchor="middle" fill="#58677f">Account holder</text>`)}
+</svg>`}
+const steps=['Check customer profile','Trace incoming and outgoing funds','Compare with bank policy','Draft findings for review']
+const cite=(n,i)=>`<button class="cite" aria-label="Evidence ${n}" onclick="evidence(${i})">${n}</button>`
+function side(){
+const result=evaluateCase(records[c]);let {stage:s,review:r}=state(),[name,initials,job,income]=profile()
+return `<h2 class="row"><span class="spark">${icon('spark',22)}</span>Investigation assistant</h2>
+<div class="person"><div class="avatar">${initials}</div><div><h3>${name}</h3><small>${job}</small></div><button style="margin-left:auto" aria-label="Customer profile" onclick="evidence(6)">${icon('out')}</button></div>
+${s===0?`<div><h3>Why was this flagged?</h3><p style="margin-top:6px">Five payments arrived in under 48 hours. Just 42 minutes after the last one, ${pct}% of the funds moved overseas.</p></div>
+<div>${steps.slice(0,3).map((t,i)=>`<div class="step">${icon(['user','flow','doc'][i])}${t}</div>`).join('')}</div>
+<div class="push"><button class="primary" onclick="start()">${icon('spark')} Run investigation</button><small class="center" style="margin-top:9px">Simulated AI · Read-only analysis</small></div>`:s<5?`<h3>Analysing evidence…</h3><div class="progress"><div style="width:${s*25}%"></div></div><div>${steps.map((t,i)=>`<div class="step ${i>=s?'muted':''}">${icon(i+1<s?'check':'clock')}${t}</div>`).join('')}</div><button class="outline push" onclick="stop()">Cancel investigation</button>`:`
+<div><h3>Draft findings</h3><p style="margin-top:6px">Inflows total ${(total/income).toFixed(2)}× ${c?'typical monthly sales':'declared monthly income'}. ${cite(1,6)} The account sent ${gb(sent)} abroad. ${cite(2,5)}</p></div>
+<p>${result.facts} ${cite(3,7)}</p>
+<div class="result" style="border-color:${result.color}"><small>Suggested next step ${cite(4,8)}</small><h3>${result.route}</h3></div>
+${r?`<div class="row between"><strong class="in">${r}</strong><button class="blue" onclick="ledger(2)">View log →</button></div><button class="primary" onclick="swap(${1-c})">Compare ${c?'personal':'business'} account ${icon('arrow')}</button>`:`<button class="primary push" onclick="review()">Review findings ${icon('arrow')}</button>`}`}
+`}
+function render(){
+nav()
+if(mode==='impact')return impact()
+app.innerHTML=`${auto?'<div class="tint row between" style="margin-top:14px"><b>'+(c?'2 / 2 · Same transfers, different evidence. Invoices now explain the payments.':'1 / 2 · Start with a personal account. Can the customer explain the payments?')+'</b><button class="blue" onclick="stop()">Stop</button></div>':''}<div class="row between intro"><div><h1>Rapid movement of funds</h1><p>Alert AML-084${7+c} &nbsp;·&nbsp; 10–12 Dec 2026 &nbsp;·&nbsp; 72-hour window</p></div>
+<div class="segment">${['Personal','Business'].map((n,i)=>`<button class="${c===i?'active':''}" aria-pressed="${c===i}" onclick="swap(${i})">${icon(i?'company':'user')}${n} account</button>`).join('')}</div></div>
+<div class="grid"><section class="card pad flow"><div class="row between"><h2>Flow of funds</h2><span class="pill ${state().review?'green':''}">${state().review?'Review recorded':'Needs review'}</span></div>
+<div class="metrics">${[['Total received',gb(total)],['Sent overseas',gb(sent)],['Transferred out',pct+'%']].map(([n,v])=>`<div><p>${n}</p><div class="number">${v}</div></div>`).join('')}</div>
+<div class="chart">${graph()}</div><div class="row hint">${icon('click',15)} Select an account to inspect the evidence</div></section>
+<section class="card pad aside" aria-live="polite">${side()}</section></div>
+<section class="card ledger"></section>`
+ledger(tab,false)
+}
+function ledger(i,scroll=true){
+tab=i
+$('.ledger').innerHTML=`<div class="tabs">${['Transactions','Evidence','Activity log'].map((t,j)=>`<button class="${i===j?'active':''}" onclick="ledger(${j},false)">${t}${j===0?'<span class="count desktop">6</span>':''}</button>`).join('')}</div>`+
+(i===0?`<div class="scroll"><table><thead><tr><th>Date & time (UTC)</th><th>Counterparty</th><th>Direction</th><th>Reference</th><th>Amount</th></tr></thead><tbody>${amounts.map((a,j)=>`<tr><td class="muted">${times[j]}</td><td><button onclick="evidence(${j})">${nameAt(j)} ${icon('out',13)}</button></td><td><span class="row ${a>0?'in':'out'}">${icon(a>0?'in':'out',22)}${a>0?'Incoming':'Outgoing'}</span></td><td class="muted">TX-0${c+1}0${j+1}</td><td><b>${a>0?'+':'−'}${gb(Math.abs(a))}</b></td></tr>`).join('')}</tbody></table></div>`:i===1?`<div class="pad stack">${['Customer profile','Overseas transfer','Counterparty records','Bank policy · v2.1'].map((t,j)=>`<button class="row between" onclick="evidence(${[6,5,7,8][j]})">${j+1}. ${t}${icon('out')}</button>`).join('')}</div>`:`<div class="pad stack">${state().log.map((l,j)=>`<div class="row"><small>0${j+1}</small>${l}</div>`).join('')}</div>`)
+if(scroll)$('.ledger').scrollIntoView({block:'nearest'})
+}
+function resetTimer(){clearTimeout(timer);auto=false}
+function stop(){
+resetTimer()
+if(state().stage>0&&state().stage<5){state().stage=0;state().log.push('Analysis cancelled')}
+render()
+}
+function go(m){stop();mode=m;render();window.scrollTo(0,0)}
+function swap(i){if(i===c)return;stop();c=i;tab=0;render();window.scrollTo(0,0)}
+function start(){
+if(state().stage)return;clearTimeout(timer)
+state().log.push('Analysis started · Simulated workflow')
+if(innerWidth<=800)$('.aside').scrollIntoView({block:'center'})
+function tick(){
+const s=++state().stage
+if(s>1)state().log.push(['Customer record checked','Six transfers reconciled','Policy v2.1 checked','Draft ready for human review'][s-2])
+$('.aside').innerHTML=side()
+if(tab===2)ledger(2,false);if(s===5&&innerWidth<=800)$('.aside').scrollIntoView({block:'center'})
+if(s<5)timer=setTimeout(tick,850)
+else if(auto)timer=setTimeout(nextTour,6500)
+}
+tick()
+}
+function nextTour(){
+if(c===0){c=1;render();window.scrollTo(0,0);timer=setTimeout(start,2200)}
+else{auto=false;mode='impact';render();window.scrollTo(0,0)}
+}
+function tour(){
+if(auto)return stop()
+if(states.some(s=>s.stage))return show('Replay walkthrough','<p>Starting again clears both demo cases and their activity logs.</p><button class="primary" onclick="modal.close();play()">Restart walkthrough</button>')
+play()
+}
+function play(){resetTimer();states=[fresh(),fresh()];mode='case';tab=c=0;auto=true;render();window.scrollTo(0,0);timer=setTimeout(start,1800)}
+function show(title,body){
+if(auto){stop()}
+modal.innerHTML=`<div class="pad stack"><div class="row between"><h2 id="title">${title}</h2><button aria-label="Close" onclick="modal.close()">${icon('cross',21)}</button></div>${body}</div>`
+modal.showModal()
+}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+function evidence(i){
+let [name,,job,income]=profile()
+if(i<6)return show('Transaction · TX-0'+(c+1)+'0'+(i+1),`<div class="tint"><h3>${i===5?name:nameAt(i)} → ${i===5?nameAt(i):name}</h3><div class="number">${gb(Math.abs(amounts[i]))}</div><p>${times[i]} UTC · 2026</p></div><p>${i===5?'International transfer to the Netherlands. Sent 42 minutes after the last receipt.':'Domestic bank transfer.'} ${records[c].invoices[i]?'Established counterparty · Invoice '+records[c].invoices[i]+' matched.':'First recorded transfer with this counterparty. No supporting document on file.'}</p>`)
+if(i===6)return show('Customer profile',`<div class="tint"><h2>${name}</h2><p>${job} · United Kingdom</p></div><p>${c?'Typical monthly sales':'Declared monthly income'} <b>${gb(income)}</b></p><p>${gb(total)} received ÷ ${gb(income)} = ${(total/income).toFixed(2)}× monthly baseline.</p><small>KYC record · Updated 1 Dec 2026</small>`)
+if(i===7)return show('Counterparty records',amounts.map((a,j)=>`<button class="row between" onclick="modal.close();evidence(${j})">${nameAt(j)}<small>${records[c].invoices[j]?'Verified · '+records[c].invoices[j]:'New · No documents'}</small>${icon('out')}</button>`).join(''))
+show('Rapid transfers · Policy v2.1','<small>Fictional bank · Effective 1 Dec 2026</small><p>Review cases where at least 90% of incoming funds leave the account within 72 hours.</p><p>Escalate for enhanced review if the source of funds is missing or the beneficiary is unverified. Where invoices match and the supplier is verified, route for routine review.</p><p>Only an authorised analyst can decide the outcome.</p>')
+}
+function review(){
+show('Review findings',`<p>Suggested route for ${profile()[0]} is ${evaluateCase(records[c]).description}. Choose your own disposition.</p><form class="stack"><label>Reviewer decision<select class="field"><option>Accept draft</option><option>Request information</option><option>Escalate</option></select></label><label>Reason for decision<textarea rows="3" required maxlength="240" placeholder="What evidence supports your decision?"></textarea></label><small>This records a demo decision in this tab only. No alert will be closed or sent.</small><button class="primary">Record review</button></form>`)
+$('form').onsubmit=e=>{e.preventDefault();const t=$('textarea'),v=t.value.trim();if(!v){t.focus();return}
+const el=document.createElement('span');el.textContent=v
+state().review=['Draft accepted','Information requested','Escalated'][$('select').selectedIndex]
+state().log.push(state().review+' · '+el.innerHTML);modal.close();tab=2;render()}
+}
+function about(){show('About Trace',`<p>An independent AML prototype by Ronit Bhatia. Compare two accounts with identical transfers to see how customer evidence changes the investigation.</p><h3>How it works</h3><p>Transfers, ratios and capacity estimates are calculated in your browser. The agent sequence is simulated. A local rule checks for missing invoices and beneficiary verification. Text templates turn those checks into findings. All customers, transactions and policies are fictional.</p><p>No data leaves this page. Refreshing clears the demo. No affiliation with SymphonyAI.</p><h3>Before real-world use</h3><p>A live version would need authenticated, read-only access to bank records, approved policy retrieval, claim verification, independent testing and a durable review log.</p>`)}
+let values=[10000,30,10,35]
+function impact(){
+app.innerHTML=`<div class="intro"><h1>Potential time saved</h1><p>Estimate the value of faster case preparation using your own assumptions.</p></div><div class="grid"><div class="card pad stack"><h2>Monthly workload</h2>${['Alerts per month','Manual minutes per alert','Assisted minutes per alert','Analyst cost per hour (£)'].map((n,i)=>`<label>${n}<b style="float:right" id="v${i}"></b><input type="range" min="${[100,1,1,1][i]}" max="${[50000,90,90,150][i]}" step="${i?1:100}" value="${values[i]}" oninput="values[${i}]=+this.value;calc()"></label>`).join('')}</div><div class="card pad stack"><h2>Illustrative impact</h2><div id="result" aria-live="polite"></div><small>These estimates assume every alert receives assistance. Capacity value excludes implementation and operating costs. Actual savings have not been measured.</small><button class="primary" onclick="go('case')">Back to investigation</button></div></div>`
+calc()
+}
+function calc(){
+values.forEach((n,i)=>$('#v'+i).textContent=fmt(n))
+let [a,m,s,r]=values,h=a*(m-s)/60
+$('#result').innerHTML=`<div class="stack"><div class="tint">Annual capacity value<div class="number blue">${gb(h*r*12)}</div><small>Monthly hours saved × hourly cost × 12</small></div><div><p>Monthly hours saved</p><div class="number">${fmt(h)}</div></div><div><p>Preparation time reduction</p><div class="number">${fmt((m-s)/m*100)}%</div></div></div>`
+}
+render()
+window.addEventListener('resize',()=>{if($('.chart'))$('.chart').innerHTML=graph()})
+</script>
+</html>
